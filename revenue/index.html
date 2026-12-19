@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141719">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="МР · Выручка">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" href="./icon-192.png" type="image/png">
+<title>МР · Калькулятор выручки</title>
+<style>
+:root{color-scheme:dark;--bg:#141719;--panel:#1d2124;--line:#31373b;--text:#f4f4f3;--muted:#a8afb4;--gold:#e4b766;--green:#73d1a2;--danger:#ff9292}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45;min-height:100vh;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));font-variant-numeric:tabular-nums}button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}input{min-width:0}main{max-width:980px;margin:auto}header{display:flex;align-items:center;gap:12px;padding:24px 0 20px}.mark{width:46px;height:46px;border:1px solid #e4b76688;border-radius:12px;display:grid;place-items:center;font-size:17px;font-weight:800;letter-spacing:-1px;color:var(--gold);flex-shrink:0}h1{font-size:clamp(22px,4vw,30px);letter-spacing:-.7px;line-height:1.1;margin:0}header p{font-size:13px;color:var(--muted);margin:5px 0 0}.layout{display:grid;grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);gap:16px;align-items:start}.left{display:grid;gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 12px 35px #0000000d}.label{display:block;color:var(--muted);font-size:14px;font-weight:500;margin-bottom:9px}.amount-wrap{display:flex;align-items:center;gap:8px;background:#15191b;border:1px solid #41464a;border-radius:12px;padding:8px 14px}.amount-wrap:focus-within{border-color:var(--gold)}#amount{width:100%;border:0;background:none;color:var(--text);font-size:clamp(29px,6vw,40px);font-weight:700;letter-spacing:-1.5px;padding:2px 0;outline:none}.currency{font-size:24px;color:var(--gold);font-weight:600}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.chip,.subtle{background:transparent;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px}.chip:hover,.subtle:hover{border-color:var(--gold)}.hint{color:var(--muted);font-size:12px;margin:12px 0 0}.summary{display:grid;gap:10px}.result{border:1px solid var(--line);border-radius:14px;padding:13px 15px;display:flex;flex-direction:column;gap:3px}.result .label{margin:0}.result strong{font-size:clamp(25px,6vw,34px);line-height:1.2;letter-spacing:-.8px;overflow-wrap:anywhere}.result .percent{font-size:13px;color:var(--muted)}.income{background:#242d28;border-color:#3a5146}.income strong{color:var(--green)}.negative{color:var(--danger)!important}.bar{height:11px;border-radius:8px;overflow:hidden;display:flex;background:#141719;margin:10px 0}.bar span{min-width:0;transition:width .15s}.status{font-size:12px;color:var(--muted);margin:0}.warning{background:#3a2427;border:1px solid #74464b;color:var(--danger);padding:11px 12px;border-radius:10px;font-size:13px;margin:0}.warning[hidden]{display:none}.panel-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}h2{font-size:19px;letter-spacing:-.4px;margin:0}.reset{font-size:12px;padding:7px 10px;color:var(--muted)}.fund{padding:13px 0 11px;border-bottom:1px solid var(--line)}.fund:last-of-type{border-bottom:0}.fund-top{display:flex;gap:8px;align-items:center;justify-content:space-between}.fund-title{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;min-width:0}.dot{width:9px;height:9px;border-radius:3px;flex-shrink:0}.fund-value{font-size:15px;white-space:nowrap;font-weight:650}.fund-bottom{display:flex;align-items:center;gap:12px;margin-top:7px}.slider{width:100%;height:28px;accent-color:var(--gold);cursor:pointer;margin:0}.rate-box{background:#15191b;border:1px solid var(--line);border-radius:9px;display:flex;align-items:center;gap:4px;padding:4px 8px;flex-shrink:0}.rate{font-size:16px;width:39px;background:transparent;color:var(--text);border:0;text-align:right;font-weight:600;outline:none;appearance:textfield;-moz-appearance:textfield}.rate::-webkit-inner-spin-button,.rate::-webkit-outer-spin-button{appearance:none}.rate-box span{font-size:13px;color:var(--muted)}.profit-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0 0;color:var(--green);font-weight:700}.profit-row span:first-child{display:flex;align-items:center;gap:9px}.profit-row output{white-space:nowrap}.actions{display:flex;gap:8px;margin-top:16px}.primary{background:var(--gold);color:#1b1915;border:0;border-radius:12px;font-weight:750;padding:12px 14px;flex:1}.primary:active{opacity:.85}.foot{font-size:12px;color:var(--muted);text-align:center;line-height:1.5;padding:17px 4px 0}.foot p{margin:5px 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:650px){header{padding-top:17px;padding-bottom:15px}.layout{grid-template-columns:1fr;gap:12px}.left{gap:12px}.panel{padding:16px;border-radius:16px}.summary{grid-template-columns:1fr 1fr}.summary .income,.summary .bar,.summary .status,.summary .warning{grid-column:1/-1}.result{padding:12px}.result strong{font-size:25px}.fund{padding:12px 0}.actions{margin-top:14px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="mark" aria-hidden="true">МР</div><div><h1>Калькулятор выручки</h1><p>Мастерская ремонта</p></div></header>
+<div class="layout">
+<section class="left" aria-label="Выручка и итог">
+<div class="panel">
+<label for="amount" class="label">Выручка от работ</label>
+<div class="amount-wrap"><input id="amount" type="text" inputmode="decimal" autocomplete="off" aria-describedby="amount-hint"><span class="currency">₽</span></div>
+<div class="chips" aria-label="Быстрый выбор суммы">
+<button class="chip" data-amount="100000">100 тыс.</button><button class="chip" data-amount="250000">250 тыс.</button><button class="chip" data-amount="500000">500 тыс.</button><button class="chip" data-amount="1000000">1 млн</button>
+</div><p class="hint" id="amount-hint">Указывай сумму за работы без средств на закупку основных материалов.</p>
+</div>
+<div class="panel summary" aria-live="polite">
+<div class="result income"><span class="label">Твой общий доход</span><strong id="income">—</strong><span class="percent" id="income-pct">—</span></div>
+<div class="result"><span class="label">Вознаграждение</span><strong id="salary">—</strong><span class="percent" id="salary-pct">—</span></div>
+<div class="result"><span class="label">Прибыль фирмы</span><strong id="profit">—</strong><span class="percent" id="profit-pct">—</span></div>
+<div class="bar" id="bar" role="img" aria-label="Распределение выручки"></div>
+<p class="status" id="status">—</p>
+<p class="warning" id="warning" hidden>Расходы превышают выручку. Уменьши проценты или пересмотри смету.</p>
+</div>
+</section>
+<section class="panel" aria-labelledby="funds-title">
+<div class="panel-header"><h2 id="funds-title">Распределение по фондам</h2><button class="subtle reset" id="reset">Сбросить</button></div>
+<div id="funds"></div>
+<div class="profit-row" id="profit-row"><span><span class="dot" style="background:#73d1a2"></span>Прибыль фирмы</span><output id="profit-line">—</output></div>
+<div class="actions"><button class="primary" id="copy">Копировать расчёт</button></div>
+<p class="hint" id="feedback" aria-live="polite"></p>
+</section>
+</div>
+<footer class="foot"><p>Проценты настраиваемые. Налоговый фонд — резерв, а не налоговая ставка.</p><p id="storage-note">Данные сохраняются только на этом устройстве.</p></footer>
+</main>
+<script>
+"use strict";
+const DEFAULTS=[40,15,10,10,10,10], KEY="mr.revenue.v1";
+const items=[
+ ["Оплата рабочих","#929da5"],["Налоги и ИП","#e6a46a"],["Транспорт","#71a7d7"],["Содержание фирмы","#a28fce"],["Резерв и развитие","#d8bb67"],["Твоё вознаграждение","#84b7ac"]
+];
+const $=id=>document.getElementById(id);
+const fmt=new Intl.NumberFormat("ru-RU",{style:"currency",currency:"RUB",minimumFractionDigits:0,maximumFractionDigits:2});
+const afmt=new Intl.NumberFormat("ru-RU",{maximumFractionDigits:2});
+const money=cents=>fmt.format(cents/100);
+const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
+function validRate(v){return clamp(Number.isFinite(Number(v))?Math.round(Number(v)):0,0,100)}
+function toCents(value){const s=String(value).replace(/[\s\u00a0\u202f]/g,"").replace(",",".");if(!/^\d+(?:\.\d{0,2})?$/.test(s))return null;const n=Number(s);return Number.isFinite(n)?clamp(Math.round(n*100),0,100000000000):null}
+let state={cents:25000000,rates:[...DEFAULTS]};
+let storageOk=true;
+try{const raw=JSON.parse(localStorage.getItem(KEY));if(raw&&Number.isInteger(raw.cents)&&raw.cents>=0&&raw.cents<=100000000000&&Array.isArray(raw.rates)&&raw.rates.length===6){state={cents:raw.cents,rates:raw.rates.map(validRate)}}}catch(e){storageOk=false}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOk=true}catch(e){storageOk=false}if(!storageOk)$("storage-note").textContent="Браузер заблокировал локальное сохранение настроек."}
+function calculate(cents,rates){
+ const distributed=rates.map(x=>Math.round(cents*x/100));
+ const pct=100-rates.reduce((a,b)=>a+b,0);
+ const profit=cents-distributed.reduce((a,b)=>a+b,0);
+ return{distributed,pct,profit,salary:distributed[5],income:distributed[5]+profit,incomePct:rates[5]+pct};
+}
+items.forEach(([name,color],i)=>{
+ const f=document.createElement("div");f.className="fund";
+ f.innerHTML='<div class="fund-top"><label for="rate-'+i+'" class="fund-title"><span class="dot" style="background:'+color+'"></span>'+name+'</label><output class="fund-value" id="value-'+i+'"></output></div><div class="fund-bottom"><input class="slider" id="slider-'+i+'" type="range" min="0" max="100" step="1" aria-label="'+name+', процент"><div class="rate-box"><input class="rate" id="rate-'+i+'" type="number" inputmode="numeric" min="0" max="100" step="1" aria-label="'+name+', процент"><span>%</span></div></div>';
+ $("funds").append(f);
+ $("slider-"+i).addEventListener("input",e=>{state.rates[i]=validRate(e.target.value);render();});
+ $("rate-"+i).addEventListener("input",e=>{if(e.target.value==="")return;state.rates[i]=validRate(e.target.value);render(i);});
+ $("rate-"+i).addEventListener("change",()=>render());
+});
+function render(skipRate=-1){
+ const r=calculate(state.cents,state.rates);
+ items.forEach((_,i)=>{$("slider-"+i).value=state.rates[i];if(i!==skipRate)$("rate-"+i).value=state.rates[i];$("value-"+i).textContent=money(r.distributed[i])});
+ $("income").textContent=money(r.income);$("income-pct").textContent=r.incomePct+"% от выручки";
+ $("salary").textContent=money(r.salary);$("salary-pct").textContent=state.rates[5]+"%";
+ $("profit").textContent=money(r.profit);$("profit-pct").textContent=r.pct+"%";
+ $("profit-line").textContent=r.pct+"% · "+money(r.profit);
+ $("profit").classList.toggle("negative",r.profit<0||r.pct<0);$("profit-row").classList.toggle("negative",r.profit<0||r.pct<0);$("income").classList.toggle("negative",r.income<0);
+ $("warning").hidden=r.pct>=0&&r.profit>=0;
+ $("status").textContent=r.pct<0?"Фондам назначено "+(100-r.pct)+"% — превышение на "+(-r.pct)+" п. п.":"Фондам назначено "+(100-r.pct)+"% · остаток на прибыль "+r.pct+"%";
+ const bar=$("bar");bar.replaceChildren();
+ const segments=[...state.rates,Math.max(0,r.pct)],colors=[...items.map(x=>x[1]),"#73d1a2"];
+ const total=segments.reduce((a,b)=>a+b,0)||100;
+ segments.forEach((v,i)=>{const span=document.createElement("span");span.style.width=(v/total*100)+"%";span.style.background=colors[i];bar.append(span)});
+ bar.setAttribute("aria-label",items.map((x,i)=>x[0]+": "+state.rates[i]+"%").concat("Прибыль: "+r.pct+"%").join(", "));
+ save();
+}
+function setAmount(cents){state.cents=cents;$("amount").value=afmt.format(cents/100);render()}
+$("amount").value=afmt.format(state.cents/100);
+$("amount").addEventListener("input",()=>{const v=$("amount").value;const cents=toCents(v);if(cents!==null){state.cents=cents;render()}else if(v.trim()===""){state.cents=0;render()}});
+$("amount").addEventListener("blur",()=>{$("amount").value=afmt.format(state.cents/100)});
+$("amount").addEventListener("keydown",e=>{if(e.key==="Enter")$("amount").blur()});
+document.querySelectorAll("[data-amount]").forEach(b=>b.onclick=()=>setAmount(Number(b.dataset.amount)*100));
+$("reset").onclick=()=>{state.rates=[...DEFAULTS];render();$("feedback").textContent="Проценты восстановлены."};
+$("copy").onclick=async()=>{
+ const r=calculate(state.cents,state.rates);
+ const text=["МР · Распределение выручки","Выручка: "+money(state.cents),...items.map((x,i)=>x[0]+": "+state.rates[i]+"% — "+money(r.distributed[i])),"Прибыль фирмы: "+r.pct+"% — "+money(r.profit),"Общий личный доход: "+r.incomePct+"% — "+money(r.income),...(r.pct<0?["Внимание: превышение выручки!"]:[])].join("\n");
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text)}else{const t=document.createElement("textarea");t.value=text;t.style.position="fixed";t.style.opacity="0";document.body.append(t);t.select();const ok=document.execCommand("copy");t.remove();if(!ok)throw Error("copy")} $("feedback").textContent="Расчёт скопирован."}catch(e){$("feedback").textContent="Не удалось скопировать: проверь разрешения браузера."}
+};
+render();
+if("serviceWorker" in navigator && window.isSecureContext){navigator.serviceWorker.register("./sw.js").catch(()=>{});}
+</script>
+</body>
+</html>
