@@ -67,9 +67,10 @@ try{const raw=JSON.parse(localStorage.getItem(KEY));if(raw&&Number.isInteger(raw
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOk=true}catch(e){storageOk=false}if(!storageOk)$("storage-note").textContent="Браузер заблокировал локальное сохранение настроек."}
 function calculate(cents,rates){
  const distributed=rates.map(x=>Math.round(cents*x/100));
- const pct=100-rates.reduce((a,b)=>a+b,0);
+ const assigned=rates.reduce((a,b)=>a+b,0);
+ const pct=cents===0?0:100-assigned;
  const profit=cents-distributed.reduce((a,b)=>a+b,0);
- return{distributed,pct,profit,salary:distributed[5],income:distributed[5]+profit,incomePct:rates[5]+pct};
+ return{distributed,assigned,pct,profit,salary:distributed[5],income:distributed[5]+profit,incomePct:cents===0?0:rates[5]+pct};
 }
 items.forEach(([name,color],i)=>{
  const f=document.createElement("div");f.className="fund";
@@ -87,8 +88,8 @@ function render(skipRate=-1){
  $("profit").textContent=money(r.profit);$("profit-pct").textContent=r.pct+"%";
  $("profit-line").textContent=r.pct+"% · "+money(r.profit);
  $("profit").classList.toggle("negative",r.profit<0||r.pct<0);$("profit-row").classList.toggle("negative",r.profit<0||r.pct<0);$("income").classList.toggle("negative",r.income<0);
- $("warning").hidden=r.pct>=0&&r.profit>=0;
- $("status").textContent=r.pct<0?"Фондам назначено "+(100-r.pct)+"% — превышение на "+(-r.pct)+" п. п.":"Фондам назначено "+(100-r.pct)+"% · остаток на прибыль "+r.pct+"%";
+ $("warning").hidden=r.assigned<=100&&r.profit>=0;
+ $("status").textContent=r.assigned>100?"Фондам назначено "+r.assigned+"% — превышение на "+(r.assigned-100)+" п. п.":"Фондам назначено "+r.assigned+"% · остаток на прибыль "+r.pct+"%";
  const bar=$("bar");bar.replaceChildren();
  const segments=[...state.rates,Math.max(0,r.pct)],colors=[...items.map(x=>x[1]),"#73d1a2"];
  const total=segments.reduce((a,b)=>a+b,0)||100;
@@ -102,10 +103,10 @@ $("amount").addEventListener("input",()=>{const v=$("amount").value;const cents=
 $("amount").addEventListener("blur",()=>{$("amount").value=afmt.format(state.cents/100)});
 $("amount").addEventListener("keydown",e=>{if(e.key==="Enter")$("amount").blur()});
 document.querySelectorAll("[data-amount]").forEach(b=>b.onclick=()=>setAmount(Number(b.dataset.amount)*100));
-$("reset").onclick=()=>{state.rates=[...DEFAULTS];render();$("feedback").textContent="Проценты восстановлены."};
+$("reset").onclick=()=>{state.rates=items.map(()=>0);setAmount(0);$("feedback").textContent="Все значения сброшены на ноль."};
 $("copy").onclick=async()=>{
  const r=calculate(state.cents,state.rates);
- const text=["МР · Распределение выручки","Выручка: "+money(state.cents),...items.map((x,i)=>x[0]+": "+state.rates[i]+"% — "+money(r.distributed[i])),"Прибыль фирмы: "+r.pct+"% — "+money(r.profit),"Общий личный доход: "+r.incomePct+"% — "+money(r.income),...(r.pct<0?["Внимание: превышение выручки!"]:[])].join("\n");
+ const text=["МР · Распределение выручки","Выручка: "+money(state.cents),...items.map((x,i)=>x[0]+": "+state.rates[i]+"% — "+money(r.distributed[i])),"Прибыль фирмы: "+r.pct+"% — "+money(r.profit),"Общий личный доход: "+r.incomePct+"% — "+money(r.income),...(r.assigned>100?["Внимание: превышение выручки!"]:[])].join("\n");
  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text)}else{const t=document.createElement("textarea");t.value=text;t.style.position="fixed";t.style.opacity="0";document.body.append(t);t.select();const ok=document.execCommand("copy");t.remove();if(!ok)throw Error("copy")} $("feedback").textContent="Расчёт скопирован."}catch(e){$("feedback").textContent="Не удалось скопировать: проверь разрешения браузера."}
 };
 render();
